@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VESTE — AI Outfit Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">VESTE</div>
+      <nav class="nav">
+        <a href="#wardrobe">Armario</a>
+        <a href="#outfits">Conjuntos</a>
+        <a href="#about">Acerca</a>
+      </nav>
+      <div class="header-tag">AI Stylist</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grain"></div>
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Inteligencia Artificial para tu Moda</p>
+      <h1 class="hero-title">Tu armario,<br /><em>reinventado.</em></h1>
+      <p class="hero-sub">Sube fotos de tus prendas y deja que la IA cree conjuntos únicos para ti.</p>
+      <a href="#wardrobe" class="btn-primary">Comenzar ahora →</a>
+    </div>
+    <div class="hero-scroll">scroll</div>
+  </section>
+
+  <!-- WARDROBE UPLOAD -->
+  <section class="wardrobe-section" id="wardrobe">
+    <div class="section-label">01 — Armario</div>
+    <h2 class="section-title">Sube tus prendas</h2>
+    <p class="section-sub">Arrastra o selecciona fotos de tu ropa. La IA analizará cada prenda.</p>
+
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" id="fileInput" accept="image/*" multiple hidden />
+      <div class="upload-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <p class="upload-text">Arrastra tus fotos aquí</p>
+      <p class="upload-hint">o <span class="upload-link" id="uploadBtn">haz clic para seleccionar</span></p>
+      <p class="upload-formats">JPG, PNG, WEBP — Múltiples archivos permitidos</p>
+    </div>
+
+    <div class="garments-grid" id="garmentsGrid"></div>
+
+    <div class="generate-bar" id="generateBar" style="display:none">
+      <div class="generate-info">
+        <span id="garmentCount">0</span> prendas en tu armario
+      </div>
+      <button class="btn-generate" id="generateBtn">
+        <span class="btn-text">✦ Crear conjuntos con IA</span>
+        <div class="btn-loader" style="display:none">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- STYLE PREFERENCES -->
+  <section class="prefs-section" id="prefsSection" style="display:none">
+    <div class="section-label">02 — Preferencias</div>
+    <h2 class="section-title">¿Cuál es tu estilo?</h2>
+    <div class="prefs-grid">
+      <div class="pref-card" data-style="casual" onclick="togglePref(this)">
+        <div class="pref-icon">☕</div>
+        <div class="pref-name">Casual</div>
+      </div>
+      <div class="pref-card" data-style="elegante" onclick="togglePref(this)">
+        <div class="pref-icon">✦</div>
+        <div class="pref-name">Elegante</div>
+      </div>
+      <div class="pref-card" data-style="deportivo" onclick="togglePref(this)">
+        <div class="pref-icon">⚡</div>
+        <div class="pref-name">Deportivo</div>
+      </div>
+      <div class="pref-card" data-style="bohemio" onclick="togglePref(this)">
+        <div class="pref-icon">🌿</div>
+        <div class="pref-name">Bohemio</div>
+      </div>
+      <div class="pref-card" data-style="minimalista" onclick="togglePref(this)">
+        <div class="pref-icon">◻</div>
+        <div class="pref-name">Minimalista</div>
+      </div>
+      <div class="pref-card" data-style="urbano" onclick="togglePref(this)">
+        <div class="pref-icon">🏙</div>
+        <div class="pref-name">Urbano</div>
+      </div>
+    </div>
+    <div class="occasion-row">
+      <label class="occasion-label">Ocasión:</label>
+      <select class="occasion-select" id="occasionSelect">
+        <option value="diario">Día a día</option>
+        <option value="trabajo">Trabajo / Oficina</option>
+        <option value="noche">Noche / Salida</option>
+        <option value="evento">Evento especial</option>
+        <option value="deporte">Deporte / Gym</option>
+        <option value="viaje">Viaje</option>
+      </select>
+    </div>
+    <button class="btn-primary btn-full" id="analyzeBtn">
+      ✦ Analizar y crear conjuntos
+    </button>
+  </section>
+
+  <!-- OUTFITS OUTPUT -->
+  <section class="outfits-section" id="outfits" style="display:none">
+    <div class="section-label">03 — Resultados</div>
+    <h2 class="section-title">Tus conjuntos</h2>
+    <div class="outfits-container" id="outfitsContainer"></div>
+    <button class="btn-outline" id="regenerateBtn" style="display:none">
+      ↺ Regenerar conjuntos
+    </button>
+  </section>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+      <p class="loading-title">Analizando tu armario…</p>
+      <p class="loading-sub" id="loadingMsg">La IA está estudiando tus prendas</p>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="section-label">Acerca de VESTE</div>
+        <h2 class="about-title">Moda inteligente,<br/><em>sin esfuerzo.</em></h2>
+        <p>VESTE utiliza inteligencia artificial avanzada para analizar tus prendas y crear combinaciones únicas y personalizadas. Olvídate de pasar horas frente al armario.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Combinaciones posibles</span></div>
+        <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Powered by Claude</span></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Datos guardados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="logo">VESTE</span>
+    <span>Diseñado con IA · 2025</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
